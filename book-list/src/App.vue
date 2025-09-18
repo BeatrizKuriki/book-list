@@ -1,28 +1,37 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, reactive } from 'vue';
 
 //ref é utilizado para primitivos como números e strings
 let count = ref(0);
 
-function increase (){
-  count.value++; //o valor da variável fica dentro do value
-}
-function decrease (){
-  count.value--;
-}
+//reactive para objetos
+let courses = reactive( [
+  {title: "Javascript"},
+  {title: "React"},
+  {title: "Vue"}
+]);
 
-console.log(count)
-console.log(count.value)
+let newCourse = {};
+function addCourse(){
+  courses.push(newCourse);
+  newCourse = {};
+}
 
 </script>
 
 <template>
   <div>
-<h1>{{count}}</h1>
-<button @click="increase">Adicionar + 1</button>
-<button @click="decrease">Diminuir - 1</button>
-  </div>
- 
+    <h1>Lista de cursos</h1>
+
+<ul>
+  <li v-for="course in courses" :key="course.title">
+    {{ course.title }}
+  </li>
+</ul>
+<br>
+<input v-model="newCourse.title" type="text">
+<button @click="addCourse()">Adicionar</button>
+</div>
 </template>
 
 <style scoped>
